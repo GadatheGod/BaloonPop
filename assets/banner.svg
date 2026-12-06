@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 260" width="1000" height="260">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#141024"/><stop offset="100%" stop-color="#08060f"/>
+    </linearGradient>
+    <radialGradient id="b1" cx="35%" cy="30%" r="80%"><stop offset="0%" stop-color="#ff9d9d"/><stop offset="100%" stop-color="#e63946"/></radialGradient>
+    <radialGradient id="b2" cx="35%" cy="30%" r="80%"><stop offset="0%" stop-color="#9dffc8"/><stop offset="100%" stop-color="#2a9d5c"/></radialGradient>
+    <radialGradient id="b3" cx="35%" cy="30%" r="80%"><stop offset="0%" stop-color="#9dd6ff"/><stop offset="100%" stop-color="#3a7bd5"/></radialGradient>
+  </defs>
+  <rect width="1000" height="260" rx="16" fill="url(#bg)" stroke="#2c2350"/>
+
+  <text x="60" y="95" font-family="'Segoe UI',sans-serif" font-size="40" font-weight="800" fill="#ff6b81">Balloon Pop</text>
+  <text x="62" y="132" font-family="'Segoe UI',sans-serif" font-size="17" fill="#9aa3c7">A single-file HTML game. Pop balloons. Feel better.</text>
+  <text x="62" y="162" font-family="'Segoe UI',sans-serif" font-size="13" fill="#5a628f">No dependencies · no build · just open and pop</text>
+
+  <!-- rising balloons -->
+  <g>
+    <animateTransform attributeName="transform" type="translate" values="0 280; 0 -80" dur="7s" repeatCount="indefinite"/>
+    <ellipse cx="620" cy="60" rx="26" ry="32" fill="url(#b1)"/>
+    <path d="M620 92 q6 20 -4 40" stroke="#e63946" stroke-width="1.5" fill="none"/>
+  </g>
+  <g>
+    <animateTransform attributeName="transform" type="translate" values="0 300; 0 -100" dur="9s" begin="2s" repeatCount="indefinite"/>
+    <ellipse cx="740" cy="60" rx="24" ry="30" fill="url(#b2)"/>
+    <path d="M740 90 q-6 20 4 40" stroke="#2a9d5c" stroke-width="1.5" fill="none"/>
+  </g>
+  <g>
+    <animateTransform attributeName="transform" type="translate" values="0 290; 0 -90" dur="8s" begin="4s" repeatCount="indefinite"/>
+    <ellipse cx="860" cy="60" rx="26" ry="32" fill="url(#b3)"/>
+    <path d="M860 92 q6 20 -4 40" stroke="#3a7bd5" stroke-width="1.5" fill="none"/>
+  </g>
+
+  <!-- popping balloon with burst loop -->
+  <g transform="translate(500,190)">
+    <g>
+      <animate attributeName="opacity" values="1;1;0;0" keyTimes="0;.7;.75;1" dur="3s" repeatCount="indefinite"/>
+      <animateTransform attributeName="transform" type="scale" values="1;1.15;1.3;1" keyTimes="0;.6;.7;.75" dur="3s" repeatCount="indefinite"/>
+      <ellipse cx="0" cy="0" rx="30" ry="37" fill="url(#b1)"/>
+      <path d="M0 37 q7 22 -5 44" stroke="#e63946" stroke-width="1.5" fill="none"/>
+    </g>
+    <!-- burst flash -->
+    <g opacity="0">
+      <animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0;.7;.73;.85;1" dur="3s" repeatCount="indefinite"/>
+      <path d="M0 -50 L6 -14 L40 -28 L14 0 L48 16 L10 12 L18 48 L0 16 L-18 48 L-10 12 L-48 16 L-14 0 L-40 -28 L-6 -14 Z" fill="#ffd76e"/>
+      <text y="70" text-anchor="middle" font-family="'Segoe UI',sans-serif" font-size="20" font-weight="800" fill="#ffd76e">POP!</text>
+    </g>
+  </g>
+</svg>

@@ -1,3 +1,7 @@
+<div align="center">
+<img src="assets/banner.svg" alt="Balloon Pop — balloons rising and popping with a burst animation" width="100%"/>
+</div>
+
 # 🎈 Balloon Pop
 
 A fun, single-file HTML balloon-popping game! Click on balloons to pop them and rack up points.
